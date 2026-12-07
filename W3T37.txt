@@ -1,0 +1,414 @@
+mysql> use student_db;
+Database changed
+mysql> CREATE TABLE departments (
+    ->     department_id INT PRIMARY KEY,
+    ->     department_name VARCHAR(100)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+mysql> CREATE TABLE student (
+    ->     student_id INT PRIMARY KEY,
+    ->     student_name VARCHAR(100),
+    ->     department_id INT,
+    ->     FOREIGN KEY (department_id) REFERENCES departments(department_id)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> INSERT INTO departments VALUES
+    -> (1, 'CSE'),
+    -> (2, 'ECE'),
+    -> (3, 'IT'),
+    -> (4, 'Mechanical');
+Query OK, 4 rows affected (0.02 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> INSERT INTO student VALUES
+    -> (101, 'Rahul', 1),
+    -> (102, 'Priya', 2),
+    -> (103, 'Arun', 1),
+    -> (104, 'Sneha', 3),
+    -> (105, 'Kiran', NULL);
+Query OK, 5 rows affected (0.04 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT s.student_name, d.department_name
+    -> FROM student s
+    -> INNER JOIN departments d
+    -> ON s.department_id = d.department_id;
++--------------+-----------------+
+| student_name | department_name |
++--------------+-----------------+
+| Rahul        | CSE             |
+| Arun         | CSE             |
+| Priya        | ECE             |
+| Sneha        | IT              |
++--------------+-----------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT d.department_id, d.department_name, s.student_name
+    -> FROM departments d
+    -> LEFT JOIN student s
+    -> ON d.department_id = s.department_id;
++---------------+-----------------+--------------+
+| department_id | department_name | student_name |
++---------------+-----------------+--------------+
+|             1 | CSE             | Rahul        |
+|             1 | CSE             | Arun         |
+|             2 | ECE             | Priya        |
+|             3 | IT              | Sneha        |
+|             4 | Mechanical      | NULL         |
++---------------+-----------------+--------------+
+5 rows in set (0.02 sec)
+
+mysql> SELECT s.student_name, d.department_name
+    -> FROM student s
+    -> INNER JOIN departments d
+    -> ON s.department_id = d.department_id
+    -> WHERE d.department_name = 'CSE';
++--------------+-----------------+
+| student_name | department_name |
++--------------+-----------------+
+| Rahul        | CSE             |
+| Arun         | CSE             |
++--------------+-----------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT d.department_name, COUNT(s.student_id) AS total_students
+    -> FROM departments d
+    -> LEFT JOIN student s
+    -> ON d.department_id = s.department_id
+    -> GROUP BY d.department_id, d.department_name;
++-----------------+----------------+
+| department_name | total_students |
++-----------------+----------------+
+| CSE             |              2 |
+| ECE             |              1 |
+| IT              |              1 |
+| Mechanical      |              0 |
++-----------------+----------------+
+4 rows in set (0.01 sec)
+
+mysql> SELECT * FROM student
+    -> WHERE department_id IS NULL;
++------------+--------------+---------------+
+| student_id | student_name | department_id |
++------------+--------------+---------------+
+|        105 | Kiran        |          NULL |
++------------+--------------+---------------+
+1 row in set (0.00 sec)
+
+mysql> use company_db
+Database changed
+mysql> CREATE TABLE departments (
+    ->     department_id INT PRIMARY KEY,
+    ->     department_name VARCHAR(100),
+    ->     location VARCHAR(100)
+    -> );
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE employee1 (
+    ->     employee_id INT PRIMARY KEY,
+    ->     employee_name VARCHAR(100),
+    ->     salary DECIMAL(10,2),
+    ->     department_id INT,
+    ->     FOREIGN KEY (department_id) REFERENCES departments(department_id)
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO departments VALUES
+    -> (1, 'IT', 'Bengaluru'),
+    -> (2, 'HR', 'Hyderabad'),
+    -> (3, 'Finance', 'Chennai'),
+    -> (4, 'Sales', 'Mumbai');
+Query OK, 4 rows affected (0.02 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO employee1 VALUES
+    -> (101, 'Rahul', 50000, 1),
+    -> (102, 'Priya', 45000, 2),
+    -> (103, 'Arun', 60000, 1),
+    -> (104, 'Sneha', 40000, 3),
+    -> (105, 'Kiran', 55000, 2);
+Query OK, 5 rows affected (0.02 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT e.employee_name, d.department_name
+    -> FROM employee1 e
+    -> INNER JOIN departments d
+    -> ON e.department_id = d.department_id;
++---------------+-----------------+
+| employee_name | department_name |
++---------------+-----------------+
+| Rahul         | IT              |
+| Arun          | IT              |
+| Priya         | HR              |
+| Kiran         | HR              |
+| Sneha         | Finance         |
++---------------+-----------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT e.employee_name, d.location
+    -> FROM employee1 e
+    -> INNER JOIN departments d
+    -> ON e.department_id = d.department_id
+    -> WHERE d.location = 'Bengaluru';
++---------------+-----------+
+| employee_name | location  |
++---------------+-----------+
+| Rahul         | Bengaluru |
+| Arun          | Bengaluru |
++---------------+-----------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT d.department_name, e.employee_name
+    -> FROM departments d
+    -> LEFT JOIN employee1 e
+    -> ON d.department_id = e.department_id;
++-----------------+---------------+
+| department_name | employee_name |
++-----------------+---------------+
+| IT              | Rahul         |
+| IT              | Arun          |
+| HR              | Priya         |
+| HR              | Kiran         |
+| Finance         | Sneha         |
+| Sales           | NULL          |
++-----------------+---------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT d.department_name, AVG(e.salary) AS average_salary
+    -> FROM departments d
+    -> INNER JOIN employee1 e
+    -> ON d.department_id = e.department_id
+    -> GROUP BY d.department_id, d.department_name;
++-----------------+----------------+
+| department_name | average_salary |
++-----------------+----------------+
+| IT              |   55000.000000 |
+| HR              |   50000.000000 |
+| Finance         |   40000.000000 |
++-----------------+----------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT d.department_name
+    -> FROM departments d
+    -> LEFT JOIN employee1 e
+    -> ON d.department_id = e.department_id
+    -> WHERE e.employee_id IS NULL;
++-----------------+
+| department_name |
++-----------------+
+| Sales           |
++-----------------+
+1 row in set (0.00 sec)
+
+mysql> use inventory_db;
+Database changed
+mysql> CREATE TABLE customers (
+    ->     customer_id INT PRIMARY KEY,
+    ->     customer_name VARCHAR(100),
+    ->     city VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE orders (
+    ->     order_id INT PRIMARY KEY,
+    ->     customer_id INT,
+    ->     order_date DATE,
+    ->     total_amount DECIMAL(10,2),
+    ->     FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO customers VALUES
+    -> (1, 'Rahul', 'Hyderabad'),
+    -> (2, 'Priya', 'Bengaluru'),
+    -> (3, 'Arun', 'Chennai'),
+    -> (4, 'Sneha', 'Mumbai'),
+    -> (5, 'Kiran', 'Delhi');
+Query OK, 5 rows affected (0.02 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> INSERT INTO orders VALUES
+    -> (101, 1, '2025-01-10', 6000),
+    -> (102, 2, '2025-02-15', 4000),
+    -> (103, 1, '2025-03-20', 3000),
+    -> (104, 3, '2025-04-05', 8000),
+    -> (105, 4, '2025-05-12', 2500);
+Query OK, 5 rows affected (0.02 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT c.customer_name, o.order_id, o.order_date, o.total_amount
+    -> FROM customers c
+    -> INNER JOIN orders o
+    -> ON c.customer_id = o.customer_id;
++---------------+----------+------------+--------------+
+| customer_name | order_id | order_date | total_amount |
++---------------+----------+------------+--------------+
+| Rahul         |      101 | 2025-01-10 |      6000.00 |
+| Rahul         |      103 | 2025-03-20 |      3000.00 |
+| Priya         |      102 | 2025-02-15 |      4000.00 |
+| Arun          |      104 | 2025-04-05 |      8000.00 |
+| Sneha         |      105 | 2025-05-12 |      2500.00 |
++---------------+----------+------------+--------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT DISTINCT c.*
+    -> FROM customers c
+    -> INNER JOIN orders o
+    -> ON c.customer_id = o.customer_id;
++-------------+---------------+-----------+
+| customer_id | customer_name | city      |
++-------------+---------------+-----------+
+|           1 | Rahul         | Hyderabad |
+|           2 | Priya         | Bengaluru |
+|           3 | Arun          | Chennai   |
+|           4 | Sneha         | Mumbai    |
++-------------+---------------+-----------+
+4 rows in set (0.02 sec)
+
+mysql> SELECT c.*
+    -> FROM customers c
+    -> LEFT JOIN orders o
+    -> ON c.customer_id = o.customer_id
+    -> WHERE o.order_id IS NULL;
++-------------+---------------+-------+
+| customer_id | customer_name | city  |
++-------------+---------------+-------+
+|           5 | Kiran         | Delhi |
++-------------+---------------+-------+
+1 row in set (0.00 sec)
+
+mysql> SELECT c.customer_name, SUM(o.total_amount) AS total_amount
+    -> FROM customers c
+    -> LEFT JOIN orders o
+    -> ON c.customer_id = o.customer_id
+    -> GROUP BY c.customer_id, c.customer_name;
++---------------+--------------+
+| customer_name | total_amount |
++---------------+--------------+
+| Rahul         |      9000.00 |
+| Priya         |      4000.00 |
+| Arun          |      8000.00 |
+| Sneha         |      2500.00 |
+| Kiran         |         NULL |
++---------------+--------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT DISTINCT c.customer_name, o.total_amount
+    -> FROM customers c
+    -> INNER JOIN orders o
+    -> ON c.customer_id = o.customer_id
+    -> WHERE o.total_amount > 5000;
++---------------+--------------+
+| customer_name | total_amount |
++---------------+--------------+
+| Rahul         |      6000.00 |
+| Arun          |      8000.00 |
++---------------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> CREATE TABLE categories (
+    ->     category_id INT PRIMARY KEY,
+    ->     category_name VARCHAR(100)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE product (
+    ->     product_id INT PRIMARY KEY,
+    ->     product_name VARCHAR(100),
+    ->     price DECIMAL(10,2),
+    ->     category_id INT,
+    ->     FOREIGN KEY (category_id) REFERENCES categories(category_id)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> INSERT INTO categories VALUES
+    -> (1, 'Electronics'),
+    -> (2, 'Furniture'),
+    -> (3, 'Clothing'),
+    -> (4, 'Books');
+Query OK, 4 rows affected (0.02 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> INSERT INTO product VALUES
+    -> (101, 'Mobile Phone', 20000, 1),
+    -> (102, 'Laptop', 55000, 1),
+    -> (103, 'Office Chair', 5000, 2),
+    -> (104, 'Wooden Table', 12000, 2),
+    -> (105, 'T-Shirt', 800, 3),
+    -> (106, 'Jeans', 1500, 3);
+Query OK, 6 rows affected (0.02 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql> SELECT p.product_name, c.category_name
+    -> FROM product p
+    -> INNER JOIN categories c
+    -> ON p.category_id = c.category_id;
++--------------+---------------+
+| product_name | category_name |
++--------------+---------------+
+| Mobile Phone | Electronics   |
+| Laptop       | Electronics   |
+| Office Chair | Furniture     |
+| Wooden Table | Furniture     |
+| T-Shirt      | Clothing      |
+| Jeans        | Clothing      |
++--------------+---------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT p.product_name, p.price
+    -> FROM product p
+    -> INNER JOIN categories c
+    -> ON p.category_id = c.category_id
+    -> WHERE c.category_name = 'Electronics';
++--------------+----------+
+| product_name | price    |
++--------------+----------+
+| Mobile Phone | 20000.00 |
+| Laptop       | 55000.00 |
++--------------+----------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT c.category_name, COUNT(p.product_id) AS total_products
+    -> FROM categories c
+    -> LEFT JOIN product p
+    -> ON c.category_id = p.category_id
+    -> GROUP BY c.category_id, c.category_name;
++---------------+----------------+
+| category_name | total_products |
++---------------+----------------+
+| Electronics   |              2 |
+| Furniture     |              2 |
+| Clothing      |              2 |
+| Books         |              0 |
++---------------+----------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT c.category_name
+    -> FROM categories c
+    -> LEFT JOIN product p
+    -> ON c.category_id = p.category_id
+    -> WHERE p.product_id IS NULL;
++---------------+
+| category_name |
++---------------+
+| Books         |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT c.category_name, MAX(p.price) AS highest_price
+    -> FROM categories c
+    -> INNER JOIN product p
+    -> ON c.category_id = p.category_id
+    -> GROUP BY c.category_id, c.category_name;
++---------------+---------------+
+| category_name | highest_price |
++---------------+---------------+
+| Electronics   |      55000.00 |
+| Furniture     |      12000.00 |
+| Clothing      |       1500.00 |
++---------------+---------------+
+3 rows in set (0.00 sec)
