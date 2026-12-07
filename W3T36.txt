@@ -1,0 +1,295 @@
+mysql> use company_db;
+Database changed
+mysql> SELECT SUM(salary) AS total_salary
+    -> FROM employee;
++--------------+
+| total_salary |
++--------------+
+|    450000.00 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT AVG(salary) AS average_salary
+    -> FROM employee;
++----------------+
+| average_salary |
++----------------+
+|   45000.000000 |
++----------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT MAX(salary) AS highest_salary
+    -> FROM employee;
++----------------+
+| highest_salary |
++----------------+
+|       65000.00 |
++----------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT MIN(salary) AS lowest_salary
+    -> FROM employee;
++---------------+
+| lowest_salary |
++---------------+
+|      30000.00 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT department, COUNT(*) AS total_employees
+    -> FROM employee
+    -> GROUP BY department;
++------------+-----------------+
+| department | total_employees |
++------------+-----------------+
+| HR         |               2 |
+| IT         |               4 |
+| Finance    |               2 |
+| Design     |               1 |
+| Sales      |               1 |
++------------+-----------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT department, AVG(salary) AS average_salary
+    -> FROM employee
+    -> GROUP BY department;
++------------+----------------+
+| department | average_salary |
++------------+----------------+
+| HR         |   43500.000000 |
+| IT         |   48750.000000 |
+| Finance    |   50000.000000 |
+| Design     |   38000.000000 |
+| Sales      |   30000.000000 |
++------------+----------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT department, AVG(salary) AS average_salary
+    -> FROM employee
+    -> GROUP BY department
+    -> HAVING AVG(salary) > 40000;
++------------+----------------+
+| department | average_salary |
++------------+----------------+
+| HR         |   43500.000000 |
+| IT         |   48750.000000 |
+| Finance    |   50000.000000 |
++------------+----------------+
+3 rows in set (0.01 sec)
+
+mysql> use inventory_db;
+Database changed
+mysql> SELECT COUNT(*) AS total_products
+    -> FROM products;
++----------------+
+| total_products |
++----------------+
+|             10 |
++----------------+
+1 row in set (0.05 sec)
+
+mysql> SELECT SUM(quantity) AS total_stock
+    -> FROM products;
++-------------+
+| total_stock |
++-------------+
+|         260 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT MAX(price) AS highest_price
+    -> FROM products;
++---------------+
+| highest_price |
++---------------+
+|      60500.00 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT MIN(price) AS lowest_price
+    -> FROM products;
++--------------+
+| lowest_price |
++--------------+
+|       275.00 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT AVG(price) AS average_price
+    -> FROM products;
++---------------+
+| average_price |
++---------------+
+|  12743.500000 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT category, SUM(quantity) AS total_stock
+    -> FROM products
+    -> GROUP BY category;
++-------------+-------------+
+| category    | total_stock |
++-------------+-------------+
+| Electronics |          93 |
+| Accessories |         145 |
+| Furniture   |          22 |
++-------------+-------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT category, COUNT(*) AS total_products
+    -> FROM products
+    -> GROUP BY category
+    -> HAVING COUNT(*) > 3;
++-------------+----------------+
+| category    | total_products |
++-------------+----------------+
+| Electronics |              4 |
+| Accessories |              4 |
++-------------+----------------+
+2 rows in set (0.00 sec)
+
+mysql> use hospital_db;
+Database changed
+mysql> SELECT COUNT(*) AS total_patients
+    -> FROM patients;
++----------------+
+| total_patients |
++----------------+
+|              9 |
++----------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT AVG(age) AS average_age
+    -> FROM patients;
++-------------+
+| average_age |
++-------------+
+|     32.1111 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT MAX(age) AS oldest_age
+    -> FROM patients;
++------------+
+| oldest_age |
++------------+
+|         50 |
++------------+
+1 row in set (0.03 sec)
+
+mysql> SELECT MIN(age) AS youngest_age
+    -> FROM patients;
++--------------+
+| youngest_age |
++--------------+
+|           22 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT disease, COUNT(*) AS total_patients
+    -> FROM patients
+    -> GROUP BY disease;
++---------------+----------------+
+| disease       | total_patients |
++---------------+----------------+
+| Fever         |              1 |
+| Diabetes      |              1 |
+| Cold          |              1 |
+| Heart Disease |              1 |
+| Migraine      |              1 |
+| Asthma        |              1 |
+| Anemia        |              1 |
+| Gastritis     |              1 |
+| Allergy       |              1 |
++---------------+----------------+
+9 rows in set (0.00 sec)
+
+mysql> SELECT doctor_name, COUNT(*) AS total_patients
+    -> FROM patients
+    -> GROUP BY doctor_name;
++-------------+----------------+
+| doctor_name | total_patients |
++-------------+----------------+
+| Dr. Sharma  |              1 |
+| Dr. Suresh  |              2 |
+| Dr. Meena   |              2 |
+| Dr. Ravi    |              1 |
+| Dr. Priya   |              2 |
+| Dr. Kumar   |              1 |
++-------------+----------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT doctor_name, COUNT(*) AS total_patients
+    -> FROM patients
+    -> GROUP BY doctor_name
+    -> HAVING COUNT(*) > 2;
+Empty set (0.00 sec)
+
+mysql> use library_db;
+Database changed
+mysql> SELECT COUNT(*) AS total_books
+    -> FROM books;
++-------------+
+| total_books |
++-------------+
+|           9 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT AVG(price) AS average_price
+    -> FROM books;
++---------------+
+| average_price |
++---------------+
+|    402.500000 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT MAX(price) AS highest_price
+    -> FROM books;
++---------------+
+| highest_price |
++---------------+
+|        630.00 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT MIN(price) AS lowest_price
+    -> FROM books;
++--------------+
+| lowest_price |
++--------------+
+|       210.00 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT SUM(available_copies) AS total_copies
+    -> FROM books;
++--------------+
+| total_copies |
++--------------+
+|          102 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT category, COUNT(*) AS total_books
+    -> FROM books
+    -> GROUP BY category;
++-------------+-------------+
+| category    | total_books |
++-------------+-------------+
+| Programming |           1 |
+| Finance     |           2 |
+| Self-Help   |           2 |
+| Fantasy     |           1 |
+| Fiction     |           1 |
+| Science     |           1 |
+| Adventure   |           1 |
++-------------+-------------+
+7 rows in set (0.00 sec)
+
+mysql> SELECT category, COUNT(*) AS total_books
+    -> FROM books
+    -> GROUP BY category
+    -> HAVING COUNT(*) > 2;
+Empty set (0.00 sec)
