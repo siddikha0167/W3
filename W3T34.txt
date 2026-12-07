@@ -1,0 +1,228 @@
+mysql> use hospital_db;
+Database changed
+mysql> SELECT * FROM patients
+    -> WHERE age > 50;
+Empty set (0.00 sec)
+
+mysql> SELECT * FROM patients
+    -> WHERE gender = 'Female';
++------------+--------------+------+--------+----------+-------------+----------------+
+| patient_id | patient_name | age  | gender | disease  | doctor_name | admission_date |
++------------+--------------+------+--------+----------+-------------+----------------+
+|          2 | Priya        |   30 | Female | Diabetes | Dr. Suresh  | 2026-01-12     |
+|          4 | Sneha        |   22 | Female | Cold     | Dr. Meena   | 2026-01-18     |
+|          6 | Divya        |   35 | Female | Migraine | Dr. Priya   | 2026-01-22     |
+|          8 | Anjali       |   40 | Female | Anemia   | Dr. Meena   | 2026-01-28     |
+|         10 | Pooja        |   27 | Female | Allergy  | Dr. Priya   | 2026-02-05     |
++------------+--------------+------+--------+----------+-------------+----------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM patients
+    -> WHERE disease = 'Diabetes';
++------------+--------------+------+--------+----------+-------------+----------------+
+| patient_id | patient_name | age  | gender | disease  | doctor_name | admission_date |
++------------+--------------+------+--------+----------+-------------+----------------+
+|          2 | Priya        |   30 | Female | Diabetes | Dr. Suresh  | 2026-01-12     |
++------------+--------------+------+--------+----------+-------------+----------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM patients
+    -> WHERE admission_date BETWEEN '2024-01-01' AND '2024-12-31';
+Empty set (0.00 sec)
+
+mysql> SELECT * FROM patients
+    -> WHERE doctor_name LIKE 'Dr. S%';
++------------+--------------+------+--------+-----------+-------------+----------------+
+| patient_id | patient_name | age  | gender | disease   | doctor_name | admission_date |
++------------+--------------+------+--------+-----------+-------------+----------------+
+|          2 | Priya        |   30 | Female | Diabetes  | Dr. Suresh  | 2026-01-12     |
+|          9 | Rohit        |   32 | Male   | Gastritis | Dr. Suresh  | 2026-02-01     |
++------------+--------------+------+--------+-----------+-------------+----------------+
+2 rows in set (0.00 sec)
+
+mysql> use library_db;
+Database changed
+mysql> SELECT * FROM books
+    -> WHERE price < 500;
++---------+---------------------+--------------------+-----------+--------+------------------+
+| book_id | book_name           | author             | category  | price  | available_copies |
++---------+---------------------+--------------------+-----------+--------+------------------+
+|       1 | Wings of Fire       | A.P.J. Abdul Kalam | Biography | 250.00 |               10 |
+|       2 | The Alchemist       | Paulo Coelho       | Fiction   | 300.00 |               15 |
+|       3 | Rich Dad Poor Dad   | Robert Kiyosaki    | Finance   | 450.00 |                8 |
+|       6 | The Guide           | R.K. Narayan       | Fiction   | 200.00 |                7 |
+|       7 | India 2020          | A.P.J. Abdul Kalam | Science   | 350.00 |                9 |
+|       8 | Think and Grow Rich | Napoleon Hill      | Finance   | 400.00 |                6 |
+|       9 | Ikigai              | Hector Garcia      | Self-Help | 280.00 |               14 |
+|      10 | The Jungle Book     | Rudyard Kipling    | Adventure | 320.00 |               11 |
++---------+---------------------+--------------------+-----------+--------+------------------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT * FROM books
+    -> WHERE available_copies > 5;
++---------+---------------------+--------------------+-----------+--------+------------------+
+| book_id | book_name           | author             | category  | price  | available_copies |
++---------+---------------------+--------------------+-----------+--------+------------------+
+|       1 | Wings of Fire       | A.P.J. Abdul Kalam | Biography | 250.00 |               10 |
+|       2 | The Alchemist       | Paulo Coelho       | Fiction   | 300.00 |               15 |
+|       3 | Rich Dad Poor Dad   | Robert Kiyosaki    | Finance   | 450.00 |                8 |
+|       4 | Atomic Habits       | James Clear        | Self-Help | 550.00 |               12 |
+|       5 | Harry Potter        | J.K. Rowling       | Fantasy   | 600.00 |               20 |
+|       6 | The Guide           | R.K. Narayan       | Fiction   | 200.00 |                7 |
+|       7 | India 2020          | A.P.J. Abdul Kalam | Science   | 350.00 |                9 |
+|       8 | Think and Grow Rich | Napoleon Hill      | Finance   | 400.00 |                6 |
+|       9 | Ikigai              | Hector Garcia      | Self-Help | 280.00 |               14 |
+|      10 | The Jungle Book     | Rudyard Kipling    | Adventure | 320.00 |               11 |
++---------+---------------------+--------------------+-----------+--------+------------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT * FROM books
+    -> WHERE category IN ('Science', 'Programming');
++---------+------------+--------------------+----------+--------+------------------+
+| book_id | book_name  | author             | category | price  | available_copies |
++---------+------------+--------------------+----------+--------+------------------+
+|       7 | India 2020 | A.P.J. Abdul Kalam | Science  | 350.00 |                9 |
++---------+------------+--------------------+----------+--------+------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM books
+    -> WHERE author = 'James Clear';
++---------+---------------+-------------+-----------+--------+------------------+
+| book_id | book_name     | author      | category  | price  | available_copies |
++---------+---------------+-------------+-----------+--------+------------------+
+|       4 | Atomic Habits | James Clear | Self-Help | 550.00 |               12 |
++---------+---------------+-------------+-----------+--------+------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM books
+    -> WHERE book_name LIKE '%Java%';
+Empty set (0.00 sec)
+
+mysql> use company_db;
+Database changed
+mysql> SELECT * FROM employee
+    -> ORDER BY salary ASC;
++-------------+---------------+-----------------+------------+----------+--------------+
+| employee_id | employee_name | designation     | department | salary   | joining_date |
++-------------+---------------+-----------------+------------+----------+--------------+
+|           9 | Rohit         | Sales Executive | Sales      | 30000.00 | 2023-02-08   |
+|           6 | Divya         | HR Executive    | HR         | 32000.00 | 2023-07-18   |
+|           3 | Arun          | Tester          | IT         | 35000.00 | 2023-03-20   |
+|           7 | Vamsi         | Designer        | Design     | 38000.00 | 2021-09-25   |
+|           4 | Sneha         | Accountant      | Finance    | 40000.00 | 2022-08-05   |
+|           2 | Priya         | Developer       | IT         | 45000.00 | 2021-06-10   |
+|           8 | Anjali        | Data Analyst    | IT         | 50000.00 | 2022-04-14   |
+|           1 | Rahul         | Manager         | HR         | 55000.00 | 2022-01-15   |
+|          10 | Pooja         | Finance Manager | Finance    | 60000.00 | 2019-12-01   |
+|           5 | Kiran         | Team Lead       | IT         | 65000.00 | 2020-11-12   |
++-------------+---------------+-----------------+------------+----------+--------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT * FROM employee
+    -> ORDER BY salary DESC;
++-------------+---------------+-----------------+------------+----------+--------------+
+| employee_id | employee_name | designation     | department | salary   | joining_date |
++-------------+---------------+-----------------+------------+----------+--------------+
+|           5 | Kiran         | Team Lead       | IT         | 65000.00 | 2020-11-12   |
+|          10 | Pooja         | Finance Manager | Finance    | 60000.00 | 2019-12-01   |
+|           1 | Rahul         | Manager         | HR         | 55000.00 | 2022-01-15   |
+|           8 | Anjali        | Data Analyst    | IT         | 50000.00 | 2022-04-14   |
+|           2 | Priya         | Developer       | IT         | 45000.00 | 2021-06-10   |
+|           4 | Sneha         | Accountant      | Finance    | 40000.00 | 2022-08-05   |
+|           7 | Vamsi         | Designer        | Design     | 38000.00 | 2021-09-25   |
+|           3 | Arun          | Tester          | IT         | 35000.00 | 2023-03-20   |
+|           6 | Divya         | HR Executive    | HR         | 32000.00 | 2023-07-18   |
+|           9 | Rohit         | Sales Executive | Sales      | 30000.00 | 2023-02-08   |
++-------------+---------------+-----------------+------------+----------+--------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT * FROM employee
+    -> ORDER BY salary DESC
+    -> LIMIT 5;
++-------------+---------------+-----------------+------------+----------+--------------+
+| employee_id | employee_name | designation     | department | salary   | joining_date |
++-------------+---------------+-----------------+------------+----------+--------------+
+|           5 | Kiran         | Team Lead       | IT         | 65000.00 | 2020-11-12   |
+|          10 | Pooja         | Finance Manager | Finance    | 60000.00 | 2019-12-01   |
+|           1 | Rahul         | Manager         | HR         | 55000.00 | 2022-01-15   |
+|           8 | Anjali        | Data Analyst    | IT         | 50000.00 | 2022-04-14   |
+|           2 | Priya         | Developer       | IT         | 45000.00 | 2021-06-10   |
++-------------+---------------+-----------------+------------+----------+--------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM employee
+    -> ORDER BY employee_name ASC;
++-------------+---------------+-----------------+------------+----------+--------------+
+| employee_id | employee_name | designation     | department | salary   | joining_date |
++-------------+---------------+-----------------+------------+----------+--------------+
+|           8 | Anjali        | Data Analyst    | IT         | 50000.00 | 2022-04-14   |
+|           3 | Arun          | Tester          | IT         | 35000.00 | 2023-03-20   |
+|           6 | Divya         | HR Executive    | HR         | 32000.00 | 2023-07-18   |
+|           5 | Kiran         | Team Lead       | IT         | 65000.00 | 2020-11-12   |
+|          10 | Pooja         | Finance Manager | Finance    | 60000.00 | 2019-12-01   |
+|           2 | Priya         | Developer       | IT         | 45000.00 | 2021-06-10   |
+|           1 | Rahul         | Manager         | HR         | 55000.00 | 2022-01-15   |
+|           9 | Rohit         | Sales Executive | Sales      | 30000.00 | 2023-02-08   |
+|           4 | Sneha         | Accountant      | Finance    | 40000.00 | 2022-08-05   |
+|           7 | Vamsi         | Designer        | Design     | 38000.00 | 2021-09-25   |
++-------------+---------------+-----------------+------------+----------+--------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT * FROM employee
+    -> ORDER BY joining_date DESC;
++-------------+---------------+-----------------+------------+----------+--------------+
+| employee_id | employee_name | designation     | department | salary   | joining_date |
++-------------+---------------+-----------------+------------+----------+--------------+
+|           6 | Divya         | HR Executive    | HR         | 32000.00 | 2023-07-18   |
+|           3 | Arun          | Tester          | IT         | 35000.00 | 2023-03-20   |
+|           9 | Rohit         | Sales Executive | Sales      | 30000.00 | 2023-02-08   |
+|           4 | Sneha         | Accountant      | Finance    | 40000.00 | 2022-08-05   |
+|           8 | Anjali        | Data Analyst    | IT         | 50000.00 | 2022-04-14   |
+|           1 | Rahul         | Manager         | HR         | 55000.00 | 2022-01-15   |
+|           7 | Vamsi         | Designer        | Design     | 38000.00 | 2021-09-25   |
+|           2 | Priya         | Developer       | IT         | 45000.00 | 2021-06-10   |
+|           5 | Kiran         | Team Lead       | IT         | 65000.00 | 2020-11-12   |
+|          10 | Pooja         | Finance Manager | Finance    | 60000.00 | 2019-12-01   |
++-------------+---------------+-----------------+------------+----------+--------------+
+10 rows in set (0.00 sec)
+
+mysql> use inventory_db;
+Database changed
+mysql> UPDATE products
+    -> SET price = price * 1.10;
+Query OK, 10 rows affected (0.03 sec)
+Rows matched: 10  Changed: 10  Warnings: 0
+
+mysql> UPDATE products
+    -> SET quantity = 50
+    -> WHERE product_id = 1;
+Query OK, 1 row affected (0.04 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE products
+    -> SET category = 'Electronics'
+    -> WHERE product_id = 1;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 1  Changed: 0  Warnings: 0
+
+mysql> DELETE FROM products
+    -> WHERE quantity = 0;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> SELECT * FROM products
+    -> ORDER BY price ASC;
++------------+--------------+-------------+----------+----------+---------------+
+| product_id | product_name | category    | price    | quantity | supplier      |
++------------+--------------+-------------+----------+----------+---------------+
+|         10 | USB Cable    | Accessories |   275.00 |       50 | Amazon Basics |
+|          4 | Mouse        | Accessories |   660.00 |       40 | HP India      |
+|          3 | Keyboard     | Accessories |  1320.00 |       30 | Logitech      |
+|          9 | Headphones   | Accessories |  1980.00 |       25 | Boat          |
+|          7 | Chair        | Furniture   |  4950.00 |       12 | Godrej        |
+|          8 | Table        | Furniture   |  7700.00 |       10 | IKEA          |
+|          6 | Printer      | Electronics |  9350.00 |        8 | Canon India   |
+|          5 | Monitor      | Electronics | 13200.00 |       15 | LG India      |
+|          2 | Mobile       | Electronics | 27500.00 |       20 | Samsung India |
+|          1 | Laptop       | Electronics | 60500.00 |       50 | Dell India    |
++------------+--------------+-------------+----------+----------+---------------+
+10 rows in set (0.00 sec)
