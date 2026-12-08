@@ -1,0 +1,87 @@
+mysql> use inventory_db;
+Database changed
+mysql> SELECT *
+    -> FROM products
+    -> WHERE quantity < 10;
++------------+--------------+-------------+---------+----------+-------------+
+| product_id | product_name | category    | price   | quantity | supplier    |
++------------+--------------+-------------+---------+----------+-------------+
+|          6 | Printer      | Electronics | 9350.00 |        8 | Canon India |
++------------+--------------+-------------+---------+----------+-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT SUM(price * quantity) AS total_inventory_value
+    -> FROM products;
++-----------------------+
+| total_inventory_value |
++-----------------------+
+|            4113450.00 |
++-----------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM products
+    -> WHERE category = 'Electronics';
++------------+--------------+-------------+----------+----------+---------------+
+| product_id | product_name | category    | price    | quantity | supplier      |
++------------+--------------+-------------+----------+----------+---------------+
+|          1 | Laptop       | Electronics | 60500.00 |       50 | Dell India    |
+|          2 | Mobile       | Electronics | 27500.00 |       20 | Samsung India |
+|          5 | Monitor      | Electronics | 13200.00 |       15 | LG India      |
+|          6 | Printer      | Electronics |  9350.00 |        8 | Canon India   |
++------------+--------------+-------------+----------+----------+---------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM products
+    -> WHERE price = (SELECT MAX(price) FROM products);
++------------+--------------+-------------+----------+----------+------------+
+| product_id | product_name | category    | price    | quantity | supplier   |
++------------+--------------+-------------+----------+----------+------------+
+|          1 | Laptop       | Electronics | 60500.00 |       50 | Dell India |
++------------+--------------+-------------+----------+----------+------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM products
+    -> ORDER BY price ASC;
++------------+--------------+-------------+----------+----------+---------------+
+| product_id | product_name | category    | price    | quantity | supplier      |
++------------+--------------+-------------+----------+----------+---------------+
+|         10 | USB Cable    | Accessories |   275.00 |       50 | Amazon Basics |
+|          4 | Mouse        | Accessories |   660.00 |       40 | HP India      |
+|          3 | Keyboard     | Accessories |  1320.00 |       30 | Logitech      |
+|          9 | Headphones   | Accessories |  1980.00 |       25 | Boat          |
+|          7 | Chair        | Furniture   |  4950.00 |       12 | Godrej        |
+|          8 | Table        | Furniture   |  7700.00 |       10 | IKEA          |
+|          6 | Printer      | Electronics |  9350.00 |        8 | Canon India   |
+|          5 | Monitor      | Electronics | 13200.00 |       15 | LG India      |
+|          2 | Mobile       | Electronics | 27500.00 |       20 | Samsung India |
+|          1 | Laptop       | Electronics | 60500.00 |       50 | Dell India    |
++------------+--------------+-------------+----------+----------+---------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM products
+    -> ORDER BY price DESC;
++------------+--------------+-------------+----------+----------+---------------+
+| product_id | product_name | category    | price    | quantity | supplier      |
++------------+--------------+-------------+----------+----------+---------------+
+|          1 | Laptop       | Electronics | 60500.00 |       50 | Dell India    |
+|          2 | Mobile       | Electronics | 27500.00 |       20 | Samsung India |
+|          5 | Monitor      | Electronics | 13200.00 |       15 | LG India      |
+|          6 | Printer      | Electronics |  9350.00 |        8 | Canon India   |
+|          8 | Table        | Furniture   |  7700.00 |       10 | IKEA          |
+|          7 | Chair        | Furniture   |  4950.00 |       12 | Godrej        |
+|          9 | Headphones   | Accessories |  1980.00 |       25 | Boat          |
+|          3 | Keyboard     | Accessories |  1320.00 |       30 | Logitech      |
+|          4 | Mouse        | Accessories |   660.00 |       40 | HP India      |
+|         10 | USB Cable    | Accessories |   275.00 |       50 | Amazon Basics |
++------------+--------------+-------------+----------+----------+---------------+
+10 rows in set (0.00 sec)
+
+mysql> UPDATE products
+    -> SET quantity = quantity + 10
+    -> WHERE product_id = 1;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0

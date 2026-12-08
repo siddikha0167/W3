@@ -1,0 +1,74 @@
+mysql> use student_db;
+Database changed
+mysql> SELECT COUNT(*) AS total_students
+    -> FROM students;
++----------------+
+| total_students |
++----------------+
+|              9 |
++----------------+
+1 row in set (0.03 sec)
+
+mysql> SELECT AVG(marks) AS average_marks
+    -> FROM students;
++---------------+
+| average_marks |
++---------------+
+|     89.555556 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT
+    -> MAX(marks) AS highest_marks,
+    -> MIN(marks) AS lowest_marks
+    -> FROM students;
++---------------+--------------+
+| highest_marks | lowest_marks |
++---------------+--------------+
+|        100.00 |        77.00 |
++---------------+--------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM students
+    -> WHERE marks > (SELECT AVG(marks) FROM students);
++------------+--------------+------------------+------------+------+--------+
+| student_id | student_name | email            | department | age  | marks  |
++------------+--------------+------------------+------------+------+--------+
+|          2 | Priya        | priya@gmail.com  | CSE        |   20 |  97.00 |
+|          4 | Sneha        | sneha@gmail.com  | CSE        |   21 |  93.00 |
+|          6 | Divya        | divya@gmail.com  | ECE        |   20 |  95.00 |
+|          8 | Anjali       | anjali@gmail.com | IT         |   21 | 100.00 |
+|         10 | Pooja        | pooja@gmail.com  | CIVIL      |   20 |  92.50 |
++------------+--------------+------------------+------------+------+--------+
+5 rows in set (0.05 sec)
+
+mysql> SELECT department, COUNT(*) AS total_students
+    -> FROM students
+    -> GROUP BY department;
++------------+----------------+
+| department | total_students |
++------------+----------------+
+| CSE        |              3 |
+| IT         |              2 |
+| EEE        |              1 |
+| ECE        |              1 |
+| MECH       |              1 |
+| CIVIL      |              1 |
++------------+----------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT department, AVG(marks) AS average_marks
+    -> FROM students
+    -> GROUP BY department;
++------------+---------------+
+| department | average_marks |
++------------+---------------+
+| CSE        |     89.000000 |
+| IT         |     91.750000 |
+| EEE        |     81.500000 |
+| ECE        |     95.000000 |
+| MECH       |     86.500000 |
+| CIVIL      |     92.500000 |
++------------+---------------+
+6 rows in set (0.02 sec)
