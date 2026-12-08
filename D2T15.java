@@ -19,8 +19,9 @@ public class D2T15{
         for(int i=0;i<n;i++){
             if(arr[i]==key){
                 System.out.println("Key fount at "+i+" index ");
+                return;
             }
         }
-         System.out.println("Not found");
+       System.out.println("Not found");
     }
 }
