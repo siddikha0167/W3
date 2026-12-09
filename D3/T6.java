@@ -28,7 +28,7 @@ public class T6 {
        System.out.println("second Highest salary : "+arr[arr.length-2]);
         */
 
-       //Optimized
+       //Optimized   TC-O(n)  SC-O(n)
 
         int largest=Integer.MIN_VALUE;
         int second=Integer.MIN_VALUE;
