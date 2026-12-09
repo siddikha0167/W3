@@ -26,4 +26,4 @@ public class T1A7 {
     }
 }
 //TC-O(n)
-//SC-O(1)
+//SC-O(n)

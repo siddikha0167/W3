@@ -25,4 +25,4 @@ public class T1A4 {
 }
 
 //TC-O(n)
-//SC-O(1)
+//SC-O(n)

@@ -28,4 +28,4 @@ public class T1A8 {
     }    
 }
 //TC-O(n)
-//SC-O(1)
+//SC-O(n)

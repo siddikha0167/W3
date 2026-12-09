@@ -20,4 +20,4 @@ public class T1A6 {
     }    
 }
 //TC-O(n)
-//SC-O(1)
+//SC-O(n)
