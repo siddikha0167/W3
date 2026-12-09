@@ -31,13 +31,12 @@ public class T5 {
 
         HashSet<Integer> set=new HashSet<>();
         for(int i=0;i<n;i++){
+            set.add(arr[i]);
             int complement=target-arr[i];
 
             if(set.contains(complement)){
                 System.out.println(complement+" + "+arr[i]+" = "+target);
-            }
-
-            set.add(arr[i]);
+            }     
         }
     }
 }
